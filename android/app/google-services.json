@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "729527607034",
+    "project_id": "bizcard-cloud-dqiab",
+    "storage_bucket": "bizcard-cloud-dqiab.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:729527607034:android:3d098fee4816dc5740f343",
+        "android_client_info": {
+          "package_name": "com.example.bizcard_cloud"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDRWF3IfIPaFgFFn6mQ0KEmxGbbSkVpy50"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
