@@ -37,9 +37,36 @@ class _CardsListScreenState extends State<CardsListScreen> {
     );
     if (yes != true) return;
     try {
+      // Bonus: keep the whole document (with createdAt) for Undo.
+      final data = (await CardsDb.cards.doc(card.id).get()).data();
       await CardsDb.cards.doc(card.id).delete();
       if (!mounted) return;
-      _showMessage('נמחק');
+      ScaffoldMessenger.of(context).clearSnackBars();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('נמחק'),
+          persist: false,
+          action: data == null
+              ? null
+              : SnackBarAction(
+                  label: 'ביטול',
+                  onPressed: () => _undoDelete(card.id, data),
+                ),
+        ),
+      );
+    } on FirebaseException catch (e) {
+      if (!mounted) return;
+      _showMessage('Firestore: ${e.code}');
+    }
+  }
+
+  // Bonus: puts the deleted card back, under the SAME id.
+  // set (not add): add would choose a new id. set writes to doc(id).
+  Future<void> _undoDelete(String id, Map<String, dynamic> data) async {
+    try {
+      await CardsDb.cards.doc(id).set(data);
+      if (!mounted) return;
+      _showMessage('הכרטיס שוחזר');
     } on FirebaseException catch (e) {
       if (!mounted) return;
       _showMessage('Firestore: ${e.code}');
